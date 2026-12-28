@@ -11,8 +11,8 @@ Pick one (buttondown or beehiiv are simple). Create a list, then in `index.html`
 - Most providers give an embeddable form; you can paste theirs in place of the simple one if you prefer double opt-in.
 
 ## 3. Cookieless analytics (so revenue experiments are legible)
-Pick a privacy-friendly, cookieless tool (Plausible, GoatCounter, or Cloudflare Web Analytics). Paste its snippet into `<head>` where the ANALYTICS PLACEHOLDER comment is.
-- The CTAs already carry `data-funnel="..."` markers. Wire these as custom events in your provider so you can watch the funnel:
+Cloudflare Web Analytics is on every hub page except `tools/`, for the host `mpacarroll.github.io`. The token in the snippet is public by design. A new hub page needs the same line before `</head>`; a tool page never gets it. If the counter changes, change "What we don't collect" on `privacy/index.html` in the same merge.
+- The CTAs carry `data-funnel="..."` markers. Nothing reads them yet, and this counter reports page visits only, so these need another provider:
   - `tool-try` → a visitor opened a tool
   - `email-signup` → joined the list
   - `work-inquiry` → clicked a cohort or workshop inquiry
